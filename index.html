@@ -7,9 +7,9 @@
 <meta name="claude:search" content="A portfolio for Sibi Rajavel T, a technical lead in Java and healthcare integration. A bold blue and marigold page where a person clicks stops on a career route line to read each role, followed by skills, education and contact.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f4f5ff;--ink:#14123a;--hero:#2b25c9;--on:#fff;--sun:#ffc233;--card:#fff;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d0b26;--ink:#eceaff;--hero:#231d9e;--card:#1a1744}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0d0b26;--ink:#eceaff;--hero:#231d9e;--card:#1a1744}
+:root{color-scheme:light;--bg:#fbf7fc;--ink:#24102f;--hero:#2a0f45;--on:#fff;--sun:#ff7a66;--card:#fff;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#140a1f;--ink:#f6ecfa;--hero:#2a0f45;--card:#251536}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#140a1f;--ink:#f6ecfa;--hero:#2a0f45;--card:#251536}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif}
 h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05}
@@ -17,7 +17,7 @@ h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05
 header{background:var(--hero);color:var(--on);padding:4rem 0 5rem;border-radius:0 0 50% 0/0 0 5rem 0}
 h1{font-size:clamp(3.5rem,15vw,9rem);font-weight:800;letter-spacing:-.04em;line-height:.9}
 header p{font-size:1.3rem;max-width:32rem;margin-top:1.5rem}
-.btn{display:inline-block;margin-top:1.5rem;background:var(--sun);color:#14123a;padding:.7rem 1.4rem;border-radius:3rem;font-weight:600;text-decoration:none}
+.btn{display:inline-block;margin-top:1.5rem;background:var(--sun);color:#24102f;padding:.7rem 1.4rem;border-radius:3rem;font-weight:600;text-decoration:none}
 h2{font-size:clamp(2rem,6vw,3rem);margin:4rem 0 1.5rem}
 .route{display:flex;position:relative;justify-content:space-between}
 .route::before{content:"";position:absolute;left:10%;right:10%;top:13px;height:8px;background:var(--sun)}
@@ -30,14 +30,22 @@ article h3{font-size:1.8rem}
 ul{padding-left:1.1rem;margin-top:.8rem}
 .chips{display:flex;flex-wrap:wrap;gap:.6rem}
 .chips span{border:2px solid var(--ink);border-radius:3rem;padding:.3rem 1rem}
-.chips .hot{background:var(--sun);border-color:var(--sun);color:#14123a;font-size:1.3rem;font-weight:600}
+.chips .hot{background:var(--sun);border-color:var(--sun);color:#24102f;font-size:1.3rem;font-weight:600}
 footer{margin:4rem 0 3rem}
 footer a{color:inherit;font-weight:600;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+header{position:relative;overflow:hidden;background:linear-gradient(130deg,#2a0f45 35%,#0b6670);min-height:85vh;display:flex;align-items:center}
+header .wrap{position:relative;width:100%;pointer-events:none}
+header a{pointer-events:auto}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+h1{text-shadow:6px 6px 0 #ff7a66}
+article{border-left:8px solid var(--sun)}
+.chips span{transition:.2s}
+.chips span:hover{transform:translateY(-4px) rotate(-3deg);background:#4de1d2;border-color:#4de1d2;color:#24102f}
 </style>
 </head>
 <body>
-<header><div class="wrap">
+<header><canvas aria-hidden="true"></canvas><div class="wrap">
 <h1>Sibi<br>Rajavel</h1>
 <p>I make systems talk to each other. Technical Lead in Java and healthcare integration, with 8+ years in software.</p>
 <a class="btn" href="mailto:sibirajavelthangapandian@gmail.com">Email me</a>
@@ -65,6 +73,17 @@ const jobs=[
 const tabs=document.querySelectorAll('[role=tab]'),panel=document.querySelector('article');
 function show(i){tabs.forEach((t,n)=>t.setAttribute('aria-selected',n===i));const[r,w,l]=jobs[i];panel.innerHTML=`<h3>${r}</h3><p>${w}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`}
 tabs.forEach((t,i)=>t.onclick=()=>show(i));show(2);
+const c=document.querySelector('canvas'),g=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,pts,m={x:-999,y:-999},t=0;
+function size(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;pts=Array.from({length:Math.min(70,W/16|0)},()=>({x:Math.random()*W,y:Math.random()*H,a:(Math.random()-.5)*.5,b:(Math.random()-.5)*.5}))}
+function draw(){g.clearRect(0,0,W,H);t+=.008;
+pts.forEach((p,i)=>{if(!still){p.x=(p.x+p.a+W)%W;p.y=(p.y+p.b+H)%H}
+for(const q of pts.slice(i+1).concat(m)){const d=Math.hypot(p.x-q.x,p.y-q.y);if(d<130){g.strokeStyle=`rgba(77,225,210,${(1-d/130)*.6})`;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(q.x,q.y);g.stroke();
+if(i%6==0){const k=(t+i*.13)%1;g.fillStyle='#ff7a66';g.fillRect(p.x+(q.x-p.x)*k-2,p.y+(q.y-p.y)*k-2,5,5)}}}
+g.fillStyle='#4de1d2';g.beginPath();g.arc(p.x,p.y,2.5,0,7);g.fill()});
+if(!still)requestAnimationFrame(draw)}
+c.parentElement.onpointermove=e=>{const r=c.getBoundingClientRect();m={x:e.clientX-r.left,y:e.clientY-r.top}};
+onresize=()=>{size();if(still)draw()};size();draw();
 </script>
 </body>
 </html>
